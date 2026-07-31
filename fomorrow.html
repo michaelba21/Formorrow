@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Review · Formorrow · negatief</title>
+    <!-- Google Font & Font Awesome for clean typography and icons -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #f4f6fa;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 2rem 1.5rem;
+            font-family: 'Inter', sans-serif;
+            line-height: 1.5;
+            color: #1e293b;
+        }
+
+        .review-card {
+            max-width: 820px;
+            width: 100%;
+            background: #ffffff;
+            border-radius: 32px;
+            box-shadow: 0 20px 40px -12px rgba(0, 0, 0, 0.12), 0 8px 24px -6px rgba(0, 0, 0, 0.05);
+            padding: 2.5rem 2.8rem;
+            transition: box-shadow 0.2s ease;
+            border: 1px solid rgba(226, 232, 240, 0.6);
+        }
+
+        @media (max-width: 480px) {
+            .review-card {
+                padding: 1.8rem 1.5rem;
+            }
+        }
+
+        /* header / badge */
+        .review-header {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 1.75rem;
+            gap: 0.75rem 1rem;
+            border-bottom: 1px solid #eef2f6;
+            padding-bottom: 1.25rem;
+        }
+
+        .company-badge {
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+        }
+
+        .company-badge i {
+            font-size: 1.6rem;
+            color: #b91c1c;
+            background: #fee2e2;
+            padding: 0.5rem;
+            border-radius: 14px;
+        }
+
+        .company-name {
+            font-weight: 700;
+            font-size: 1.5rem;
+            letter-spacing: -0.3px;
+            color: #0f172a;
+        }
+
+        .rating-neg {
+            background: #b91c1c;
+            color: white;
+            font-weight: 600;
+            font-size: 0.85rem;
+            padding: 0.4rem 1rem;
+            border-radius: 40px;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            box-shadow: 0 2px 6px rgba(185, 28, 28, 0.2);
+        }
+
+        .rating-neg i {
+            font-size: 0.75rem;
+        }
+
+        /* title + meta */
+        .review-title {
+            font-size: 1.7rem;
+            font-weight: 700;
+            line-height: 1.2;
+            letter-spacing: -0.4px;
+            color: #0b1120;
+            margin-bottom: 0.3rem;
+        }
+
+        .review-meta {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 0.75rem 1.5rem;
+            font-size: 0.95rem;
+            color: #475569;
+            margin-bottom: 1.5rem;
+            border-bottom: 1px solid #f1f5f9;
+            padding-bottom: 1rem;
+        }
+
+        .review-meta i {
+            margin-right: 0.3rem;
+            color: #64748b;
+            width: 1rem;
+        }
+
+        .meta-item {
+            display: flex;
+            align-items: center;
+        }
+
+        .role-tag {
+            background: #f1f5f9;
+            padding: 0.2rem 0.9rem;
+            border-radius: 40px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            color: #1e293b;
+        }
+
+        /* content */
+        .review-content {
+            margin: 1.5rem 0 1.8rem 0;
+        }
+
+        .review-content p {
+            font-size: 1.05rem;
+            margin-bottom: 1.2rem;
+            color: #1e293b;
+        }
+
+        .review-content strong {
+            color: #0f172a;
+            font-weight: 600;
+        }
+
+        .review-content .highlight-neg {
+            background: #fef2f2;
+            padding: 0.1rem 0.3rem;
+            border-radius: 6px;
+            color: #991b1b;
+            font-weight: 500;
+        }
+
+        .bullet-list {
+            margin: 1.2rem 0 1.4rem 1.5rem;
+            list-style: none;
+        }
+
+        .bullet-list li {
+            margin-bottom: 0.7rem;
+            display: flex;
+            gap: 0.75rem;
+            align-items: flex-start;
+            font-size: 1rem;
+        }
+
+        .bullet-list li i {
+            color: #b91c1c;
+            font-size: 0.9rem;
+            margin-top: 0.2rem;
+            min-width: 1.2rem;
+        }
+
+        .advice-box {
+            background: #f8fafc;
+            border-left: 5px solid #b91c1c;
+            padding: 1.2rem 1.5rem;
+            border-radius: 12px;
+            margin: 1.5rem 0 0.5rem 0;
+            font-weight: 500;
+            color: #0f172a;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.02);
+        }
+
+        .advice-box i {
+            color: #b91c1c;
+            margin-right: 0.5rem;
+        }
+
+        .footer-actions {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            border-top: 1px solid #eef2f6;
+            padding-top: 1.6rem;
+            margin-top: 0.8rem;
+            gap: 1rem;
+        }
+
+        .footer-left {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            color: #475569;
+            font-size: 0.95rem;
+        }
+
+        .footer-left i {
+            color: #94a3b8;
+        }
+
+        .footer-right {
+            display: flex;
+            gap: 0.4rem;
+        }
+
+        .icon-btn {
+            background: transparent;
+            border: 1px solid #e2e8f0;
+            border-radius: 40px;
+            padding: 0.45rem 1rem;
+            font-size: 0.85rem;
+            font-weight: 500;
+            color: #334155;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            transition: all 0.15s ease;
+            cursor: pointer;
+            background: white;
+        }
+
+        .icon-btn i {
+            font-size: 0.9rem;
+            color: #64748b;
+        }
+
+        .icon-btn:hover {
+            background: #f1f5f9;
+            border-color: #cbd5e1;
+            color: #0f172a;
+        }
+
+        .icon-btn.primary-neg {
+            background: #b91c1c;
+            border-color: #b91c1c;
+            color: white;
+        }
+
+        .icon-btn.primary-neg i {
+            color: white;
+        }
+
+        .icon-btn.primary-neg:hover {
+            background: #991b1b;
+            border-color: #991b1b;
+        }
+
+        .timestamp {
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+            font-size: 0.85rem;
+            color: #64748b;
+        }
+
+        .timestamp i {
+            font-size: 0.8rem;
+        }
+
+        /* javascript toggle feedback */
+        .toast-message {
+            background: #1e293b;
+            color: #f8fafc;
+            padding: 0.5rem 1.2rem;
+            border-radius: 60px;
+            font-size: 0.8rem;
+            font-weight: 500;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            transition: opacity 0.2s ease;
+            opacity: 0;
+            pointer-events: none;
+            margin-left: 0.5rem;
+        }
+
+        .toast-message.show {
+            opacity: 1;
+        }
+
+        .footer-left .toast-message {
+            margin-left: 0.2rem;
+        }
+
+        @media (max-width: 600px) {
+            .review-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            .footer-actions {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            .footer-right {
+                flex-wrap: wrap;
+                justify-content: flex-start;
+            }
+            .footer-left {
+                flex-wrap: wrap;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="review-card" id="reviewCard">
+        <!-- HEADER -->
+        <div class="review-header">
+            <div class="company-badge">
+                <i class="fas fa-building"></i>
+                <span class="company-name">Formorrow</span>
+            </div>
+            <div class="rating-neg">
+                <i class="fas fa-star"></i> 1.0 · zeer negatief
+            </div>
+        </div>
+
+        <!-- TITLE & META -->
+        <h1 class="review-title">
+            <i class="fas fa-exclamation-triangle" style="color: #b91c1c; margin-right: 6px;"></i>
+            Zeer teleurstellende en onprofessionele ervaring
+        </h1>
+        <div class="review-meta">
+            <span class="meta-item"><i class="fas fa-user-tie"></i> Software Engineer</span>
+            <span class="meta-item"><i class="fas fa-map-pin"></i> Amsterdam</span>
+            <span class="meta-item"><i class="far fa-calendar-alt"></i> 31 juli 2026</span>
+            <span class="role-tag"><i class="fas fa-briefcase"></i> detachering</span>
+        </div>
+
+        <!-- CONTENT -->
+        <div class="review-content">
+            <p>
+                <strong>Mijn ervaring met Formorrow</strong> is helaas bijzonder slecht geweest. 
+                Ik ben meerdere keren <span class="highlight-neg">beloofd</span> dat ik later ondersteuning 
+                zou krijgen om bij de overheid geplaatst te worden. Op basis van die beloftes heb ik veel tijd 
+                en energie geïnvesteerd in het assessment, dat ik bovendien <strong>goed heb afgerond</strong>.
+            </p>
+            <p>
+                Ondanks mijn inzet, transparantie en het feit dat ik afspraken tijdig heb gecommuniceerd 
+                vanwege school en ziekte, ben ik <span class="highlight-neg">zonder duidelijke reden</span> 
+                op een zwarte lijst gezet en <strong>zelfs geblokkeerd</strong>. Dit is niet alleen onprofessioneel, 
+                maar ook respectloos richting kandidaten die serieus met hun toekomst bezig zijn.
+            </p>
+
+            <ul class="bullet-list">
+                <li><i class="fas fa-times-circle"></i> <span>Beloftes over overheidsplaatsing niet nagekomen</span></li>
+                <li><i class="fas fa-times-circle"></i> <span>Geen duidelijke reden voor blokkade / zwarte lijst</span></li>
+                <li><i class="fas fa-times-circle"></i> <span>Eerdere e-mail volledig genegeerd (geen nazorg)</span></li>
+            </ul>
+
+            <p>
+                Daarnaast werd mijn eerdere e-mail <span class="highlight-neg">volledig genegeerd</span>, 
+                wat opnieuw laat zien dat er geen fatsoenlijke communicatie of nazorg is. 
+                Ik vind dit een zeer slechte manier van omgaan met mensen die vertrouwen stellen 
+                in een organisatie die beweert talent te begeleiden.
+            </p>
+
+            <div class="advice-box">
+                <i class="fas fa-exclamation-circle"></i> 
+                <strong>Mijn advies:</strong> wees voorzichtig met dit bedrijf. 
+                Beloftes worden niet nagekomen en professionele communicatie ontbreekt.
+            </div>
+        </div>
+
+        <!-- FOOTER / ACTIES -->
+        <div class="footer-actions">
+            <div class="footer-left">
+                <i class="fas fa-flag" style="color: #b91c1c;"></i>
+                <span>Deze review is nuttig?</span>
+                <button class="icon-btn" id="helpfulBtn" style="border-radius: 40px;">
+                    <i class="far fa-thumbs-up"></i> <span id="likeCount">7</span>
+                </button>
+                <button class="icon-btn" id="unhelpfulBtn" style="border-radius: 40px;">
+                    <i class="far fa-thumbs-down"></i> <span id="dislikeCount">2</span>
+                </button>
+                <span id="feedbackToast" class="toast-message"><i class="fas fa-check-circle"></i> Bedankt!</span>
+            </div>
+            <div class="footer-right">
+                <button class="icon-btn" id="copyBtn"><i class="far fa-copy"></i> kopieer</button>
+                <!-- <button class="icon-btn primary-neg" id="reportBtn"><i class="fas fa-exclamation-triangle"></i> melden</button> -->
+            </div>
+        </div>
+
+        <!-- extra timestamp -->
+        <div style="margin-top: 1.2rem; display: flex; justify-content: flex-end; border-top: 1px solid #f1f5f9; padding-top: 0.8rem;">
+            <div class="timestamp">
+                <i class="far fa-clock"></i> 
+                <span>gepubliceerd: 31 juli 2026 · <span id="liveTime">15:30</span></span>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        (function() {
+            // ---------- like / dislike (simpele state) ----------
+            let likeCount = 7;
+            let dislikeCount = 2;
+            const likeSpan = document.getElementById('likeCount');
+            const dislikeSpan = document.getElementById('dislikeCount');
+            const helpfulBtn = document.getElementById('helpfulBtn');
+            const unhelpfulBtn = document.getElementById('unhelpfulBtn');
+            const toast = document.getElementById('feedbackToast');
+
+            // kleine helper voor toast
+            function showToast(message) {
+                toast.textContent = message;
+                toast.classList.add('show');
+                setTimeout(() => {
+                    toast.classList.remove('show');
+                }, 2000);
+            }
+
+            helpfulBtn.addEventListener('click', function(e) {
+                e.stopPropagation();
+                likeCount += 1;
+                likeSpan.textContent = likeCount;
+                showToast('👍 Bedankt voor je feedback!');
+                // kleine animatie
+                helpfulBtn.style.transform = 'scale(0.95)';
+                setTimeout(() => helpfulBtn.style.transform = 'scale(1)', 150);
+            });
+
+            unhelpfulBtn.addEventListener('click', function(e) {
+                e.stopPropagation();
+                dislikeCount += 1;
+                dislikeSpan.textContent = dislikeCount;
+                showToast('👎 We noteren het.');
+                unhelpfulBtn.style.transform = 'scale(0.95)';
+                setTimeout(() => unhelpfulBtn.style.transform = 'scale(1)', 150);
+            });
+
+            // ---------- kopieer review (alleen tekst) ----------
+            const copyBtn = document.getElementById('copyBtn');
+            copyBtn.addEventListener('click', function() {
+                const reviewText = 
+                `Formorrow - Zeer teleurstellende en onprofessionele ervaring\n` +
+                `Software Engineer · Amsterdam\n\n` +
+                `Mijn ervaring met Formorrow is helaas bijzonder slecht geweest. Ik ben meerdere keren beloofd dat ik later ondersteuning zou krijgen om bij de overheid geplaatst te worden. Op basis van die beloftes heb ik veel tijd en energie geïnvesteerd in het assessment, dat ik bovendien goed heb afgerond.\n\n` +
+                `Ondanks mijn inzet, transparantie en het feit dat ik afspraken tijdig heb gecommuniceerd vanwege school en ziekte, ben ik zonder duidelijke reden op een zwarte lijst gezet en zelfs geblokkeerd. Dit is niet alleen onprofessioneel, maar ook respectloos richting kandidaten die serieus met hun toekomst bezig zijn.\n\n` +
+                `Daarnaast werd mijn eerdere e-mail volledig genegeerd, wat opnieuw laat zien dat er geen fatsoenlijke communicatie of nazorg is. Ik vind dit een zeer slechte manier van omgaan met mensen die vertrouwen stellen in een organisatie die beweert talent te begeleiden.\n\n` +
+                `Mijn advies: wees voorzichtig met dit bedrijf. Beloftes worden niet nagekomen en professionele communicatie ontbreekt.`;
+                
+                navigator.clipboard.writeText(reviewText).then(() => {
+                    showToast('📋 Review gekopieerd!');
+                }).catch(() => {
+                    // fallback
+                    const textArea = document.createElement('textarea');
+                    textArea.value = reviewText;
+                    document.body.appendChild(textArea);
+                    textArea.select();
+                    document.execCommand('copy');
+                    document.body.removeChild(textArea);
+                    showToast('📋 Review gekopieerd!');
+                });
+            });
+
+            // ---------- report knop (demo) ----------
+            const reportBtn = document.getElementById('reportBtn');
+            reportBtn.addEventListener('click', function() {
+                showToast('🚨 Melding ontvangen. We kijken ernaar.');
+                reportBtn.style.transform = 'scale(0.95)';
+                setTimeout(() => reportBtn.style.transform = 'scale(1)', 150);
+            });
+
+            // ---------- live tijd (simpel) ----------
+            function updateTime() {
+                const now = new Date();
+                const hours = String(now.getHours()).padStart(2, '0');
+                const minutes = String(now.getMinutes()).padStart(2, '0');
+                document.getElementById('liveTime').textContent = hours + ':' + minutes;
+            }
+            updateTime();
+            setInterval(updateTime, 30000);
+
+            // extra: kleine interactie op kaart (alleen voor de sfeer)
+            const card = document.getElementById('reviewCard');
+            card.addEventListener('mouseenter', function() {
+                this.style.boxShadow = '0 24px 48px -12px rgba(0, 0, 0, 0.15), 0 8px 24px -6px rgba(0, 0, 0, 0.06)';
+            });
+            card.addEventListener('mouseleave', function() {
+                this.style.boxShadow = '0 20px 40px -12px rgba(0, 0, 0, 0.12), 0 8px 24px -6px rgba(0, 0, 0, 0.05)';
+            });
+        })();
+    </script>
+</body>
+</html>
